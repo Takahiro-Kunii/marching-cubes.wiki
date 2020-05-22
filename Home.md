@@ -39,3 +39,7 @@
 
 以上がマーチングキューブス法の簡単な説明。</br>
 詳細はjs/learn-marching-cubes.jsを読むべし。</br>
+
+### 参考文献
+* [Unity Graphics Programming Series](https://github.com/IndieVisualLab/UnityGraphicsProgrammingSeries) このPDF Vol.1でマーチングキューブス法をGPU用に実装している例があります
+* [上記PDFで紹介されているマーチングキューブス法のサイト](http://paulbourke.net/geometry/polygonise/)
