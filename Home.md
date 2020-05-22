@@ -14,22 +14,36 @@
 
 ![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/boundary.png?raw=true)
 
-ちなみに、3次元空間だと、格子で区切られる立方体で考えることになり、2次元で四角形を構成した4辺は、3次元の立方体だと12辺に増加する。理屈は同じなので、ここでは把握しやすい2次元で話を進める。
-
-![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/cube.png?raw=true)
+こうして、残った四角形の中に、どのような境界が存在するかを考えることになる。
 
 ## STEP 3
 領域にどのような境界が存在するかは4つの格子接続点値（0・1）の組み合わせで決定できる。
 
 ![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/pattern.png?raw=true)
 
-2次元の場合は4個の格子接続点値がそれぞれ0か1という組み合わせなので、2の4乗で16種類となる。</br>
-3次元の場合は8個の格子接続点値の組み合わせなので256種類。</br>
+2次元の場合は4個の格子接続点値がそれぞれ0か1という組み合わせなので、2の4乗で16種類となる。<br/>
+ちなみに、2次元の境界は線分を意味するが、3次元での境界は平面を意味する。<br/>
+そのため、3次元空間での境界は、2次元のように四角形平面から割り出さず、格子で区切られる立方体から割り出すことになる。
+
+![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/cube.png?raw=true)
+
+2次元では、四角形を構成する4辺のどこと境界を示す線分が交わるかを考えるが、3次元の立方体だと、立方体を構成する12辺のどこと境界を示す平面が交わるかを考えることになる。<br/>
+立方体で考える3次元の場合、境界の存在パターンは8個の格子接続点値の組み合わせなので256種類となる。<br/>
 注意）細かく言えば、全てが0、全てが1の組み合わせは除外できるので、それぞれ2パターン少なくなる。
 
+いずれの次元でも、境界は1つとは限らない。
+
+![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/boundary-3d.png?raw=true)
+
+また、3次元では、平面はいつでも一番単純な三角形平面（2頂点では直線しか定義できず、最低３頂点が必要）で考えるようにする。
+たとえ四角形平面でも2つの三角形平面で構成されていると考える。これで四角形や五角形といったいろいろな形状を考えずに済む。
+
+![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/use-triangle.png?raw=true)
+
+このように3次元はより複雑になるわけだが、境界発見の方法自体は同じなので、ここでは把握しやすい2次元で話を進める。<br/>
+
 ## STEP 4
-境界は、2次元の場合は2頂点で決定される線分、3次元の場合は3頂点で決定される三角形平面となる。</br>
-線分や三角形平面を構成する各頂点は、格子の線上に配置することになるが、この時に単に線の中点を使うのではなく、線の両端の格子接続点の0・1になる前の濃度を使うと、より細かな位置決定が可能となる。
+境界である線分や三角形平面を構成する各頂点は、格子上に配置することになるが、この時に単に格子接続点間の中間点を使うのではなく、線の両端の格子接続点の濃度（閾値で0・1にする前の値）を使うと、より細かな位置決定が可能となる。
 
 ![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/vertex.png?raw=true)
 
@@ -37,8 +51,8 @@
 
 ![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/gradation.png?raw=true)
 
-以上がマーチングキューブス法の簡単な説明。</br>
-詳細はjs/learn-marching-cubes.jsを読むべし。</br>
+以上がマーチングキューブス法の簡単な説明。<br/>
+詳細はjs/learn-marching-cubes.jsを読むべし。<br/>
 
 ### 参考文献
 * [Unity Graphics Programming Series](https://github.com/IndieVisualLab/UnityGraphicsProgrammingSeries) このPDF Vol.1でマーチングキューブス法をGPU用に実装している例があります
