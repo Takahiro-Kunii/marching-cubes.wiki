@@ -56,7 +56,26 @@
 ![](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/doc/gradation.png?raw=true)
 
 以上がマーチングキューブス法の簡単な説明。<br/>
-具体的な実装は[js/learn-marching-cubes.js](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/js/learn-marching-cubes.js)、[js/main-marching-cubes.js](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/js/main-marching-cubes.js)を読むべし。
+具体的な実装はサンプルソース[js/learn-marching-cubes.js](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/js/learn-marching-cubes.js)、[js/main-marching-cubes.js](https://github.com/Takahiro-Kunii/marching-cubes/blob/master/js/main-marching-cubes.js)を読むべし。<br/>
+このサンプルソースではmain-marching-cubes.jsで、各格子接続点の濃度を球体の方程式を変形して使い設定している。
+
+> R<sup>2</sup> = (x - x<sub>center</sub>)<sup>2</sup> + (y - y<sub>center</sub>)<sup>2</sup> + (z - z<sub>center</sub>)<sup>2</sup>
+
+↓
+
+> 濃度 = R - sqrt((x - x<sub>center</sub>)<sup>2</sup> + (y - y<sub>center</sub>)<sup>2</sup> + (z - z<sub>center</sub>)<sup>2</sup>)
+
+この場合、球体の表面で0、球体外部で0より小さく、内部で0より大きくなる。そのため閾値を0としている。<br/>
+これとは別にコメントで
+
+> y = x<sup>2</sup>
+
+を変形した
+
+> 濃度 = x<sup>2</sup> - y
+
+も用意しているので、こちらを使って違いを見てみるのも良い。
+
 ### 参考文献
 * [Unity Graphics Programming Series](https://github.com/IndieVisualLab/UnityGraphicsProgrammingSeries) このPDF Vol.1でマーチングキューブス法をGPU用に実装している例があります
 * [上記PDFで紹介されているマーチングキューブス法のサイト](http://paulbourke.net/geometry/polygonise/)
