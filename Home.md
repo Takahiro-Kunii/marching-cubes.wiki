@@ -79,3 +79,4 @@
 ### 参考文献
 * [Unity Graphics Programming Series](https://github.com/IndieVisualLab/UnityGraphicsProgrammingSeries) このPDF Vol.1でマーチングキューブス法をGPU用に実装している例があります
 * [上記PDFで紹介されているマーチングキューブス法のサイト](http://paulbourke.net/geometry/polygonise/)
+* [three.js/examples/jsm/objects/MarchingCubes.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/MarchingCubes.js) サンプルlearn-marching-cubes.jsを書く時に参考にした。
